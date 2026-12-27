@@ -996,29 +996,22 @@ end
 
 -- ================== AUTO RELOAD ON TELEPORT ==================
 local function scheduleReload()
-    local code = string.format('loadstring(game:HttpGet("%s"))()', RELOAD_URL)
+    local code = 'task.wait(2); loadstring(game:HttpGet("' .. RELOAD_URL .. '"))()'
     local ok = pcall(function()
-        if queue_on_teleport then
+        if type(queue_on_teleport) == "function" then
             queue_on_teleport(code)
-        elseif syn and syn.queue_on_teleport then
+        elseif syn and type(syn.queue_on_teleport) == "function" then
             syn.queue_on_teleport(code)
-        elseif fluxus and fluxus.queue_on_teleport then
+        elseif fluxus and type(fluxus.queue_on_teleport) == "function" then
             fluxus.queue_on_teleport(code)
         end
     end)
     if not ok then
-        warn("[DZ] Executor không hỗ trợ queue_on_teleport")
+        warn("[DZ] queue_on_teleport không khả dụng")
     end
 end
 
 scheduleReload()
-
-task.spawn(function()
-    while state.running do
-        scheduleReload()
-        task.wait(5)
-    end
-end)
 
 -- ================== START ==================
 createUI()
