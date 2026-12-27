@@ -38,7 +38,7 @@ local LOGO_URL = "https://raw.githubusercontent.com/DUY7102010/DZhub/refs/heads/
 local LOGO_CACHE = "DZ_logo_cache.png"
 local DISPLAY_NAME = "Auto Bounty Meme Sea"
 
-local RELOAD_URL = "https://cdn.luaprotect.dev/u/b25930/FKeDjmvPi4I4De6v"
+local RELOAD_URL = "https://raw.githubusercontent.com/duydz726262-svg/Hi-hi/refs/heads/main/Javsjxbskssnsk.luau"
 -- ============================================
 
 local CONFIG_PATH = "DZ_Config.json"
