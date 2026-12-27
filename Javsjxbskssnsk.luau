@@ -1030,7 +1030,3 @@ task.spawn(function()
     LocalPlayer.Character:WaitForChild("HumanoidRootPart", 15)
     autoFlow()
 end)
-
-game:BindToClose(function()
-    state.running = false
-end)
